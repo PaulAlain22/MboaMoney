@@ -1,0 +1,930 @@
+
+/* =========================================
+   MBOAMONEY — RESPONSIVE DESIGN SYSTEM
+========================================= */
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172b26;
+  background: #f4f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --primary: #087f5b;
+  --primary-dark: #066647;
+  --primary-light: #e5f5ed;
+  --background: #f4f7f5;
+  --surface: #ffffff;
+  --text: #172b26;
+  --muted: #718078;
+  --border: #e3ebe6;
+  --danger: #d64545;
+  --shadow: 0 12px 35px rgba(22, 55, 40, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(8, 127, 91, 0.2);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* =========================================
+   MAIN APPLICATION
+========================================= */
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px clamp(16px, 5vw, 70px);
+  background: var(--background);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.topbar {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  color: var(--primary);
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.theme-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.theme-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* =========================================
+   LOGIN AND SIGNUP PAGE
+========================================= */
+
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 28px 18px 50px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(8, 127, 91, 0.09), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(8, 127, 91, 0.07), transparent 30%),
+    var(--background);
+}
+
+.auth-page .topbar {
+  margin-bottom: 45px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 465px;
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 20px 60px rgba(20, 55, 40, 0.09);
+  animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-card h1 {
+  margin-bottom: 10px;
+  font-size: clamp(25px, 5vw, 31px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+
+.auth-card p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-card form > label {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.auth-card input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  transition: border 0.2s ease;
+}
+
+.auth-card input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.auth-card label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.auth-card input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
+}
+
+.add-button {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.add-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.auth-switch {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 650;
+  text-align: center;
+}
+
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
+
+.dashboard-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  margin-bottom: 8px;
+  font-size: clamp(25px, 4vw, 34px);
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+
+.welcome p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  margin: 25px 0;
+}
+
+.money-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+.money-card h3 {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.money-card p {
+  font-size: clamp(19px, 2.5vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  overflow-wrap: anywhere;
+}
+
+.balance-card {
+  border-left: 4px solid var(--primary);
+}
+
+.balance-card p {
+  color: var(--primary);
+}
+
+/* =========================================
+   SPENDING ADVISER
+========================================= */
+
+.coach {
+  width: 100%;
+  margin: 25px 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.coach h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.coach p {
+  color: var(--muted);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  margin: 17px 0 10px;
+  border-radius: 20px;
+  background: #e8eee9;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  max-width: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.progress-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* =========================================
+   CONTENT PANELS
+========================================= */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  align-items: start;
+}
+
+.panel,
+.category-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.panel h2,
+.category-panel h2 {
+  margin-bottom: 18px;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.section-description {
+  margin-bottom: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+}
+
+.panel label {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.panel input,
+.panel select,
+.panel textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.panel input:focus,
+.panel select:focus,
+.panel textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* =========================================
+   INCOME MANAGEMENT
+========================================= */
+
+.income-panel {
+  margin-bottom: 22px;
+}
+
+.income-panel h3 {
+  margin: 20px 0 12px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EXPENSE AND INCOME LISTS
+========================================= */
+
+.expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 15px;
+  list-style: none;
+}
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+}
+
+.expense-details,
+.expense-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.expense-details strong,
+.expense-actions strong {
+  overflow-wrap: anywhere;
+}
+
+.expense-details span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.expense-actions {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.delete-button {
+  padding: 7px 11px;
+  border: 1px solid rgba(214, 69, 69, 0.2);
+  border-radius: 8px;
+  background: rgba(214, 69, 69, 0.07);
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.delete-button:hover {
+  background: rgba(214, 69, 69, 0.14);
+}
+
+/* =========================================
+   CATEGORY BREAKDOWN
+========================================= */
+
+.category-panel {
+  margin: 22px 0;
+}
+
+.category-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+
+.category-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.category-row:last-child {
+  border-bottom: none;
+}
+
+.category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.category-heading strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.category-heading span {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.category-row .progress-track {
+  width: 100%;
+  margin: 12px 0 8px;
+  flex-shrink: 0;
+}
+
+.category-percentage {
+  margin: 0;
+  flex-shrink: 0;
+  color: var(--primary);
+  font-weight: 700;
+  text-align: right;
+}
+
+
+/* =========================================
+   BALANCE SETTINGS
+========================================= */
+
+
+/* STARTING BALANCE SETTINGS */
+
+.balance-settings {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  margin-top: 24px;
+  padding: 22px 26px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.balance-settings-info {
+  min-width: 0;
+}
+
+.balance-settings-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.balance-settings-info h2 {
+  margin-bottom: 6px;
+  font-size: 19px;
+}
+
+.balance-settings-info p {
+  max-width: 380px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.balance-settings-form {
+  width: 330px;
+  max-width: 100%;
+}
+
+.balance-settings-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.balance-input-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.balance-input-group input {
+  width: 145px;
+  min-width: 0;
+  height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--text);
+}
+
+.balance-input-group .add-button {
+  width: auto;
+  min-height: 42px;
+  margin: 0;
+  padding: 9px 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .balance-settings {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 19px 15px;
+  }
+
+  .balance-settings-form {
+    width: 100%;
+  }
+
+  .balance-input-group input {
+    flex: 1;
+    width: 100%;
+  }
+
+  .balance-input-group .add-button {
+    width: auto;
+  }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  width: 100%;
+  margin: 40px auto 10px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+[data-theme="dark"] {
+  --background: #14221b;
+  --surface: #1d3027;
+  --text: #edf5ef;
+  --muted: #a5b7aa;
+  --border: #344b3d;
+  --primary-light: #203e30;
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+
+  background: var(--background);
+  color: var(--text);
+}
+
+[data-theme="dark"] .auth-page {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(8, 127, 91, 0.15), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(8, 127, 91, 0.1), transparent 30%),
+    var(--background);
+}
+
+[data-theme="dark"] .progress-track {
+  background: #344b3d;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: #192a21;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .expense-item {
+  background: var(--surface);
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1000px) {
+  .app {
+    padding: 22px 25px;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
+@media (max-width: 600px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 320px;
+  }
+
+  .app {
+    padding: 16px 13px;
+  }
+
+  .auth-page {
+    padding: 18px 13px 35px;
+  }
+
+  .topbar {
+    margin-bottom: 23px;
+    gap: 10px;
+  }
+
+  .auth-page .topbar {
+    margin-bottom: 30px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .theme-button {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .auth-card {
+    max-width: 100%;
+    padding: 25px 19px;
+    border-radius: 17px;
+  }
+
+  .auth-card h1 {
+    font-size: 26px;
+  }
+
+  .welcome {
+    margin-bottom: 20px;
+  }
+
+  .welcome h1 {
+    font-size: 25px;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    margin: 18px 0;
+  }
+
+  .money-card {
+    padding: 15px 12px;
+    border-radius: 12px;
+  }
+
+  .money-card h3 {
+    font-size: 12px;
+  }
+
+  .money-card p {
+    font-size: 18px;
+  }
+
+  .coach,
+  .panel,
+  .category-panel {
+    padding: 18px 15px;
+    border-radius: 13px;
+  }
+
+  .coach h2,
+  .panel h2,
+  .category-panel h2 {
+    font-size: 18px;
+  }
+
+  .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .expense-item {
+    align-items: flex-start;
+    padding: 12px 10px;
+  }
+
+  .expense-details strong,
+  .expense-actions strong {
+    font-size: 13px;
+  }
+
+  .balance-settings {
+    padding: 16px;
+  }
+
+  .balance-settings button {
+    width: 100%;
+  }
+
+  footer {
+    margin-top: 30px;
+    line-height: 1.6;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .app {
+    padding: 13px 10px;
+  }
+
+  .auth-card {
+    padding: 22px 15px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .summary {
+    gap: 8px;
+  }
+
+  .money-card {
+    padding: 13px 9px;
+  }
+
+  .money-card h3 {
+    font-size: 11px;
+  }
+
+  .money-card p {
+    font-size: 16px;
+  }
+
+  .expense-item {
+    gap: 7px;
+  }
+
+  .delete-button {
+    padding: 6px 8px;
+  }
+}
