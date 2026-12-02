@@ -2322,3 +2322,186 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================
+   MBOAMONEY RESPONSIVE DESIGN
+   ===================================== */
+
+/* TABLETS AND SMALLER SCREENS */
+@media (max-width: 768px) {
+
+  .landing-nav {
+    padding: 16px 20px;
+    flex-wrap: wrap;
+  }
+
+  .landing-hero {
+    grid-template-columns: 1fr;
+    padding: 50px 20px;
+    gap: 40px;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .landing-section {
+    padding: 50px 20px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .landing-decision-section {
+    padding: 40px 20px;
+  }
+
+  .auth-page {
+    padding: 20px;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 450px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .welcome {
+    padding: 20px;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weekly-chart-panel,
+  .category-panel,
+  .affordability-panel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .balance-settings {
+    flex-wrap: wrap;
+  }
+
+  .app {
+    overflow-x: hidden;
+  }
+}
+
+/* MOBILE PHONES */
+@media (max-width: 480px) {
+
+  body {
+    font-size: 14px;
+  }
+
+  .landing-nav {
+    padding: 14px 15px;
+  }
+
+  .landing-hero {
+    padding: 35px 16px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .hero-copy p {
+    font-size: 14px;
+  }
+
+  .hero-visual {
+    transform: scale(0.95);
+    transform-origin: top center;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-section {
+    padding: 35px 16px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .money-card {
+    padding: 18px;
+  }
+
+  .topbar {
+    padding: 12px 15px;
+  }
+
+  .welcome {
+    padding: 18px 15px;
+  }
+
+  .auth-page {
+    padding: 15px;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+
+  .weekly-chart {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .balance-settings {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* PREVENT UNINTENDED HORIZONTAL OVERFLOW */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
