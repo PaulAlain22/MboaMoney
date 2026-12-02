@@ -69,7 +69,7 @@ function IncomeSection({ title, incomes, setIncomes }) {
         <input
           id="income-amount"
           type="number"
-          min="1"
+          min="25"
           step="1"
           placeholder="e.g. 10000"
           value={incomeAmount}
